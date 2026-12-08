@@ -59,7 +59,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     datePublished: post.publishedAt, dateModified: post.updatedAt, mainEntityOfPage: url, articleSection: post.category.name,
     ...(post.image && { image: absoluteUrl(post.socialImage ?? post.image) }),
     author: { '@type': post.author && post.author !== 'Naturals Beauty Academy' ? 'Person' : 'Organization', name: post.author ?? 'Naturals Beauty Academy' },
-    publisher: { '@type': 'Organization', '@id': organizationId, name: 'Naturals Beauty Academy', logo: { '@type': 'ImageObject', url: `${siteUrl}/naturals-beauty-academy-logo.png` } },
+    publisher: { '@type': 'Organization', '@id': organizationId, name: 'Naturals Beauty Academy', logo: { '@type': 'ImageObject', url: `${siteUrl}/alappuzha-naturals-keralam70-logo-horizontal.png` } },
   }
 
   return <><SiteHeader /><main className="blog-article-page"><div className="blog-article-shell">

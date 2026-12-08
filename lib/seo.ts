@@ -64,7 +64,7 @@ export const organizationSchema = {
   name: academy.name,
   alternateName: siteName,
   url: siteUrl,
-  logo: `${siteUrl}/alappuzha-naturals-beauty-academy-logo.png`,
+  logo: `${siteUrl}/alappuzha-naturals-keralam70-logo-horizontal.png`,
   image: `${siteUrl}/og-image.png`,
   email: academy.email,
   telephone: academy.telephone,

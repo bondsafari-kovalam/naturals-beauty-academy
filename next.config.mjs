@@ -21,6 +21,10 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // Story pages live at /student-stories/<slug>; their listing is the existing Student Stories page (/videos).
+  async redirects() {
+    return [{ source: '/student-stories', destination: '/videos#success-stories', permanent: true }]
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },
