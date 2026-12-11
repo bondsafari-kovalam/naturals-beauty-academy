@@ -15,7 +15,7 @@ export function SiteFooter() {
       </div>
       <div className="footer-grid">
         <div className="footer-brand-column">
-          <Image className="footer-logo" src="/alappuzha-naturals-beauty-academy-logo.png" alt="Alappuzha Naturals Beauty Academy" width={300} height={145} />
+          <Image className="footer-logo" src="/alappuzha-naturals-keralam70-logo-horizontal.png" alt="Alappuzha Naturals Beauty Academy — Keralam 70" width={1400} height={450} sizes="320px" />
           <p className="footer-brand-copy">Practical beauty education for a beautiful career. Learn your craft, build confidence and take your next step with Naturals.</p>
           <p className="footer-social-label">Follow the academy</p>
           <div className="socials">

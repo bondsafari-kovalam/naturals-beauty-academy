@@ -6,8 +6,8 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Menu, X } from 'lucide-react'
 
-// Header logo: Naturals Beauty Academy with the ASAP (Govt of Kerala) partnership mark.
-const logo = '/naturals-asap-logo.png'
+// Header logo: Alappuzha Naturals Beauty Academy with the Keralam 70 mark.
+const logo = '/alappuzha-naturals-keralam70-logo-horizontal.png'
 const links = [
   ['The Academy', '/the-academy'],
   ['Faculty', '/faculty'],
@@ -60,7 +60,7 @@ export function SiteHeader() {
     <header id="top" className="site-header">
       <div className="nav-shell">
         <Link href="/" className="brand" aria-label="Naturals Beauty Academy home">
-          <Image src={logo} alt="Alappuzha Naturals Beauty Academy, in partnership with ASAP Kerala" width={900} height={527} sizes="150px" loading="eager" />
+          <Image src={logo} alt="Alappuzha Naturals Beauty Academy — Keralam 70" width={1400} height={450} sizes="220px" loading="eager" />
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           <Link href="/" aria-current={isActive('/') ? 'page' : undefined}>Home</Link>
