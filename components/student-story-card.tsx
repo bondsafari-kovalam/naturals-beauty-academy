@@ -9,13 +9,15 @@ export function courseLine(story: Pick<StudentStory, 'courseCompleted' | 'gradua
   return [story.courseCompleted, story.graduationYear && `Class of ${story.graduationYear}`].filter(Boolean).join(' · ')
 }
 
-// One success story on the Student Stories page. Featured stories use the wide layout (photo beside the text).
-export function StudentStoryCard({ story, priority = false }: { story: StudentStory; priority?: boolean }) {
+// One success story on the Student Stories page. Featured stories use the wide layout (photo beside the text),
+// except in the scrolling row (marquee), where every card has the same width and the row reveals as a whole.
+export function StudentStoryCard({ story, priority = false, marquee = false }: { story: StudentStory; priority?: boolean; marquee?: boolean }) {
   const href = `/student-stories/${story.slug}`
   const course = courseLine(story)
-  return <article className={`story-card${story.isFeatured ? ' story-card--featured' : ''}`} data-reveal>
+  const wide = story.isFeatured && !marquee
+  return <article className={`story-card${wide ? ' story-card--featured' : ''}`} data-reveal={marquee ? undefined : true}>
     <Link href={href} className="story-card-image" tabIndex={-1} aria-hidden>
-      <Image src={story.studentPhoto} alt="" fill loading={priority ? 'eager' : 'lazy'} sizes={story.isFeatured ? '(max-width: 900px) 90vw, 480px' : '(max-width: 600px) 90vw, (max-width: 900px) 45vw, 380px'} unoptimized={!canOptimize(story.studentPhoto)} />
+      <Image src={story.studentPhoto} alt="" fill loading={priority ? 'eager' : 'lazy'} sizes={wide ? '(max-width: 900px) 90vw, 480px' : '(max-width: 600px) 90vw, (max-width: 900px) 45vw, 380px'} unoptimized={!canOptimize(story.studentPhoto)} />
       {story.isFeatured && <span className="story-badge">Featured story</span>}
       {story.video && <span className="story-video-tag"><PlayCircle aria-hidden /> Video</span>}
     </Link>
